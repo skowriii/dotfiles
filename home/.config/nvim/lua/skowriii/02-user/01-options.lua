@@ -19,8 +19,10 @@ option.loadplugins = true															-- Load plugin scripts when starting up
 option.mouse = "nv"																		-- Enable mouse
 option.swapfile = false																-- Disable creation of backup files
 option.synmaxcol = 100																-- Maximum column to find syntax items
-option.timeoutlen = 1000															-- Time to wait for mapped sequence to complete (in ms)
-option.updatetime = 250																-- Number of ms to wait for before triggering an event
+option.ttimeout = true																-- Time to wait for mapped sequence to complete (in ms)
+option.ttimeoutlen = 10
+option.timeoutlen = 10
+option.updatetime = 10																-- Number of ms to wait for before triggering an event
 option.modeline = false																-- Make sure modelines are turned off
 option.undofile = true																-- Keep track of undos across sessions
 
