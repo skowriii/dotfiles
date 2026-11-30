@@ -12,8 +12,7 @@ stop:
   - npm run db:down -w server
   - cd /personal/Projects/Laccaria/docker
   - docker compose --project-directory=/personal/Projects/Laccaria/docker down
-  - sudo docker system prune -a
-  - sudo docker volume prune
+  - sudo docker system prune --all --volumes --force
   - sudo systemctl stop docker
   - sudo systemctl stop cloudflared-lacgit
 
