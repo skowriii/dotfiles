@@ -25,7 +25,7 @@ hl.config({
 
 hl.config({
     animations = {
-        enabled = true,
+        enabled = false,
 
         hl.curve(
             "easeOutQuint",
