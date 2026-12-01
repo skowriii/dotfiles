@@ -3,6 +3,7 @@ session: lacpage
 root: /personal/Projects/Laccaria/laccaria-page
 
 before_start:
+  - hyprctl eval 'hl.monitor({ output = "eDP-1", disabled = true })'
   - sudo systemctl start docker
   - npm run db:up -w server
   - sudo systemctl start cloudflared-lacgit
@@ -15,6 +16,7 @@ stop:
   - sudo docker system prune --all --volumes --force
   - sudo systemctl stop docker
   - sudo systemctl stop cloudflared-lacgit
+  - hyprctl reload
 
 windows:
   - name: editor
