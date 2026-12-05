@@ -16,7 +16,6 @@ hl.on("hyprland.start", function()
 
 	-- Wallpaper
 	hl.exec_cmd("waypaper --restore")
-	-- hl.exec_cmd("pwall")
 
 	-- Tray applets
 	hl.exec_cmd("nm-applet")
