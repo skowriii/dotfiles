@@ -3,11 +3,11 @@ session: lacpage
 root: /personal/Projects/Laccaria/laccaria-page
 
 before_start:
-  - hyprctl eval 'hl.monitor({ output = "eDP-1", disabled = true })'
   - sudo systemctl start docker
   - npm run db:up -w server
   - sudo systemctl start cloudflared-lacgit
   - docker compose --project-directory=/personal/Projects/Laccaria/docker up forgejo runner -d
+  - hyprctl eval 'hl.monitor({ output = "eDP-1", disabled = true })'
 
 stop:
   - npm run db:down -w server
