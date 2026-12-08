@@ -3,7 +3,7 @@ session: qs
 root: /personal/Projects/Applications/QML/ss
 
 before_start:
-  - sscli kill
+  - systemctl --user stop ss
 
 stop:
   - systemctl --user start ss
