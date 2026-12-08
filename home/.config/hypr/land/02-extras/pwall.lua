@@ -24,12 +24,38 @@ if pwall then
 			awww_is_running = check_daemon_running()
 
 			if not awww_is_running and attempt < maxAttempts then
-				timer:set_timeout(1000 * (attempt + 1))
+				local timeout = 1000 * (attempt + 1)
+
+				hl.notification.create({
+					text = "awww-daemon not found. Retrying in " .. timeout / 1000 .. " seconds...",
+					timeout = 2500,
+					icon = "warning"
+				})
+
+				timer:set_timeout(timeout)
+			elseif not awww_is_running and attempt >= maxAttempts then
+				hl.notification.create({
+					text = "awww-daemon not found after three tries.",
+					timeout = 5000,
+					icon = "error"
+				})
+
+				timer:set_enabled(false)
+			elseif awww_is_running then
+				toggle_awww(hl.get_active_window())
+
+				hl.notification.create({
+					text = "pwall started!",
+					timeout = 2500,
+					icon = "ok"
+				})
+
+				timer:set_enabled(false)
 			end
 		end,
 		{
 			timeout = 1000,
-			type = "oneshot"
+			type = "repeat"
 		}
 	)
 
