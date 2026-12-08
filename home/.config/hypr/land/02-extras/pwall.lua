@@ -6,6 +6,16 @@ if pwall then
 	local maxAttempts = 3
 	local timer
 
+	local function toggle_awww(window)
+		if window ~= nil then
+			hl.exec_cmd("awww pause")
+			paused = true
+		else
+			hl.exec_cmd("awww unpause")
+			paused = false
+		end
+	end
+
 	local function check_daemon_running()
 		local process = io.popen("pgrep -f awww-daemon", "r")
 		if not process then
@@ -62,13 +72,15 @@ if pwall then
 	hl.on("window.active",
 		function(window)
 			if awww_is_running then
-				if window ~= nil then
-					hl.exec_cmd("awww pause")
-					paused = true
-				else
-					hl.exec_cmd("awww unpause")
-					paused = false
-				end
+				toggle_awww(window)
+			end
+		end
+	)
+
+	hl.on("window.destroy",
+		function()
+			if awww_is_running then
+				hl.exec_cmd("awww unpause")
 			end
 		end
 	)
