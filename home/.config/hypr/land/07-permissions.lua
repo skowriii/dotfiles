@@ -9,10 +9,12 @@ end
 local permissions = {
 	["hyprpm"] = "plugin",
 	["grim"] = "screencopy",
+	[".xdg-desktop-portal-hyprland-wrapped"] = "screencopy",
 	["xdg-desktop-portal-hyprland"] = "screencopy",
 	["hyprlock"] = "screencopy",
 	["hypridle"] = "screencopy",
-	["hyprsunset"] = "screencopy"
+	["hyprsunset"] = "screencopy",
+	["wl-screenrec"] = "screencopy"
 };
 
 for binary, type in pairs(permissions) do
