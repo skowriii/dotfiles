@@ -37,8 +37,6 @@ option.termguicolors = true	 -- Enable 24-bit RGB color
 option.wrap = true					 -- Long lines wrap and continue on the next line
 option.scrolloff = 16				 -- Minimal number of lines to keep above and below the cursor
 
-vim.cmd.colorscheme("catppuccin")
-
 -- Tabs
 local tabs = 2
 
