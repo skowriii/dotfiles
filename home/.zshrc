@@ -96,6 +96,7 @@ alias vim="nvim"
 alias turn-off="hyprshutdown --post-cmd 'systemctl poweroff'"
 alias restart="hyprshutdown --post-cmd 'systemctl reboot'"
 alias taskw="/personal/Projects/Laccaria/company-ops/taskw"
+alias rec="wl-screenrec --audio --audio-device '@DEFAULT_MONITOR@' --filename /tmp/$(date +'%F_%H-%M-%S').mp4"
 
 # Prompt
 __zc_username=$'%F{red}%n%f'
