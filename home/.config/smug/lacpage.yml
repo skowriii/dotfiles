@@ -6,7 +6,7 @@ before_start:
   - sudo systemctl start docker
   - npm run db:up -w server
   - sudo systemctl start cloudflared-lacgit
-  - docker compose --project-directory=/personal/Projects/Laccaria/docker up forgejo runner -d
+  - docker compose --project-directory=/personal/Projects/Laccaria/docker up forgejo -d
   - hyprctl eval 'hl.monitor({ output = "eDP-1", disabled = true })'
 
 stop:

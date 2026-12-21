@@ -23,7 +23,7 @@ windows:
   - name: log
     layout: main-vertical
     commands:
-      - qs -c ss
+      - qs -p /personal/Projects/Applications/QML/ss/shell.qml
 
   - name: lazygit
     layout: main-vertical
