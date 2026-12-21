@@ -49,19 +49,19 @@ version_regex = re.compile(r"[0-9]*\.[0-9]*\.[0-9]*")
 
 command = ["nix", "path-info", "--json", "--json-format", '1', f"{nixpkgs_url}#{path_info_package}"]
 output = s.run(command, capture_output=True).stdout.decode("utf-8")
-latest_version = version_regex.search(output)[0]
+latest_version = version_regex.search(output).group(0)
 
 # Get latest installed version
 installed_version = s.run(["nh", "os", "info", "--fields", "kernel"], capture_output=True).stdout.decode("utf-8")
 installed_version = installed_version.split('\n')[2]
-installed_version = version_regex.search(installed_version)[0]
+installed_version = version_regex.search(installed_version).group(0)
 
 # Check if update is required
 if installed_version != latest_version:
     # Check if kernel is in cache
     narhash_regex = re.compile(r"[a-z0-9]{32}")
 
-    narhash = narhash_regex.search(output)[0]
+    narhash = narhash_regex.search(output).group(0)
 
     response = requests.get(f"https://cache.nixos.org/{narhash}.narinfo")
     if response.status_code == 200:
